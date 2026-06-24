@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Arrays;
 import java.util.List;
 
 @RestController
@@ -41,5 +42,13 @@ public class BfhlController {
     @GetMapping
     public ResponseEntity<String> getOperationCode() {
         return ResponseEntity.ok("200");
+    }
+
+    @GetMapping("/test")
+    public ResponseEntity<BfhlResponse> testWithSampleData() {
+        BfhlRequest sampleRequest = new BfhlRequest();
+        sampleRequest.setData(Arrays.asList("A", "1", "b", "2", "!", "C", "3"));
+        BfhlResponse response = bfhlService.processData(sampleRequest);
+        return ResponseEntity.ok(response);
     }
 }
