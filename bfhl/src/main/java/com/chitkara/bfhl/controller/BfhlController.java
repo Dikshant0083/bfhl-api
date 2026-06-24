@@ -40,8 +40,11 @@ public class BfhlController {
     }
 
     @GetMapping
-    public ResponseEntity<String> getOperationCode() {
-        return ResponseEntity.ok("200");
+    public ResponseEntity<BfhlResponse> getOperationCode() {
+        BfhlRequest sampleRequest = new BfhlRequest();
+        sampleRequest.setData(Arrays.asList("A", "1", "b", "2", "!", "C", "3"));
+        BfhlResponse response = bfhlService.processData(sampleRequest);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/test")
