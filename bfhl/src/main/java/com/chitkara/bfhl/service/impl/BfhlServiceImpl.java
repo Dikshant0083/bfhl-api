@@ -14,9 +14,9 @@ import java.util.stream.Collectors;
 @Service
 public class BfhlServiceImpl implements BfhlService {
 
-    private static final String FULL_NAME = "john_doe";
-    private static final String EMAIL = "john@xyz.com";
-    private static final String ROLL_NUMBER = "ABCD123";
+    private static final String FULL_NAME = "dikshant_choudhary";
+    private static final String EMAIL = "dikshant1733.be23@chitkara.edu.in";
+    private static final String ROLL_NUMBER = "2310991733";
 
     @Override
     public BfhlResponse processData(BfhlRequest request) {
